@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ and let $\\pi$ be any permutation of $\\{1,\\ldots,N\\}$.",
+      "id": "finite-positive-permutations",
+      "lean_fragment": "∀ (n : ℕ) (p : Perm (Fin (n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "include the singleton cycles, start each cycle at its largest label and follow the permutation around that cycle",
+      "id": "foata-canonical-word",
+      "lean_fragment": "((Finset.univ.filter (MaoRowFour.IsCycleMax p)).sort (· ≤ ·)).flatMap\n    (MaoRowFour.cycleWord p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Apply $F$ first, then $Q^2$, then $F^{-1}$, and finally $R$.",
+      "id": "ordered-rotation-reversal",
+      "lean_fragment": "let rotated := (MaoRowFour.foataWord p).reverse.map Fin.rev\n  let inverseImage := Function.invFun (@MaoRowFour.foataWord n) rotated\n  Fin.revPerm.trans inverseImage",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(\\pi)=\\operatorname{fix}_1(\\pi)+[\\pi(N)=1].",
+      "id": "specified-telescoping-function",
+      "lean_fragment": "MaoRowFour.fix p 0 + (if p (Fin.last n) = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).",
+      "id": "signed-pointwise-identity",
+      "lean_fragment": "MaoRowFour.fix p 0 - MaoRowFour.fix p (Fin.last n) =\n      MaoRowFour.f p - MaoRowFour.f (MaoRowFour.rotationReversal p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-229a9b7337a5a9623497439b63304268319fade8",
+  "reading": {
+    "en": {
+      "contribution": "This registration formalizes the specified pointwise identity of Table 4 row 4 on every positive-size symmetric group.",
+      "credit": "Peter Mao posed this identity in Foatic Homomesy, arXiv:2610.40882v1 (2026), §7, Table 4 row 4. The caption records exact checks for sizes 4, 5, 6, and 7. The complete later Lean proof is TrureTuring's MaoFoaticTableFour.table4_row4 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "motivation": "The proposed telescoping function determines the change of the endpoint statistic on each step of the Foatic action. Summing around an orbit gives equal counts of permutations fixing the first and last positions.",
+      "statement": "Let $N\\ge 1$ and let $\\pi$ be any permutation of $\\{1,\\ldots,N\\}$. Write $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, where the bracket takes the integer value 1 when its condition holds and 0 otherwise. Set\n$$\nf(\\pi)=\\operatorname{fix}_1(\\pi)+[\\pi(N)=1].\n$$\nFor the Foatic rotation–reversal action $\\tau=R\\circ F^{-1}\\circ Q^2\\circ F$, prove that\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).\n$$",
+      "title": "Mao’s Foatic Homomesy conjecture, Table 4 row 4 (rotation–reversal)"
+    },
+    "zh": {
+      "contribution": "本题将表 4 第 4 行的逐点恒等式形式化，覆盖所有正整数规模的对称群。",
+      "credit": "Peter Mao 在 2026 年《Foatic Homomesy》arXiv:2610.40882v1 第 7 节表 4 第 4 行提出该猜想，表注记载规模 4、5、6、7 的精确检验。完整 Lean 证明见 TrureTuring 固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 的 MaoFoaticTableFour.table4_row4。",
+      "motivation": "指定的伸缩函数刻画 Foatic 作用一步时的逐点等式。沿轨道求和可知，固定首位置的排列与固定末位置的排列数目相同。",
+      "statement": "设 $N\\ge 1$，$\\pi$ 为 $\\{1,\\ldots,N\\}$ 上的任意排列。记 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$，其中括号内条件成立时取整数 1，否则取 0。令\n$$\nf(\\pi)=\\operatorname{fix}_1(\\pi)+[\\pi(N)=1].\n$$\n对 Foatic 旋转后反转作用 $\\tau=R\\circ F^{-1}\\circ Q^2\\circ F$，证明\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).\n$$",
+      "title": "Mao《Foatic Homomesy》表 4 第 4 行猜想（旋转后反转）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-195430-C43E-MaoFoaticRotationReversalTable4Row4",
+  "review_scope": {
+    "boundary_cases": "At N = 1 the unique permutation fixes both endpoints, f = 2, and the formula reads 0 = 0.",
+    "correspondence": {
+      "conclusion": "The first fixed-point indicator minus the last equals the change f(π) − f(τ(π)), where f(π) = fix₁(π) + [π(N) = 1] and τ = R ∘ F⁻¹ ∘ Q² ∘ F.",
+      "correspondence": "The label map i ↦ i + 1 identifies Fin (n + 1) with the source labels. Canonical words match the published cycle convention. Reverse complementation and final position reversal act on the stated sides of F⁻¹.",
+      "definitions": "Definitions 2.4 and 2.8–2.11 give canonical cycles with singleton cycles, endpoint indicators, Foata and its inverse, reverse complementation, and the ordered pair convention.",
+      "hypotheses": "N is a positive integer and π is an arbitrary bijection of the labels 1 through N.",
+      "reviewer": "site-review-DCrBNGBPrbY_dGycTMEJ98QgJrLXe9NBxbWUj3_XAj0",
+      "scope": "The registered proposition is the claimed equation for the specific action and function in row 4. The other rows, the compatibility question, and the descent-statistic homomesy of Theorem 3.3 concern distinct claims.",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 4 and caption, p. 36."
+    },
+    "dependencies": "The frozen target depends on Mathlib permutation cycles, Fin reversal, finite sorting and a choice of the unique Foata preimage. The separately compiled solution proves preimage correctness using the fixed TrureTuring Foata equivalence.",
+    "domains": "All p : Equiv.Perm (Fin (n + 1)) for all n : ℕ. The statistics and differences take values in ℤ.",
+    "nonvacuity": "Identity permutations exist for every positive size. At size three, [1,3,2] has first fixed-point indicator one and last fixed-point indicator zero.",
+    "preparer": "site-publication-229a9b7337a5a9623497439b63304268319fade8",
+    "reviewer": "site-review-DCrBNGBPrbY_dGycTMEJ98QgJrLXe9NBxbWUj3_XAj0",
+    "source_sha256": "7147ee0788dd68cd4610bec7ed1aa6f6306bb934febd5c2a87441b7bf06c2d8c",
+    "target_digest": "6eeda5168b84d1b7b674e5af6b2ba22d68c3b8cf7599a60b4ca61c4aaab6c811"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "§7, Table 4, row 4 and caption, p. 36. Definitions 2.4 and 2.8–2.11, pp. 4–7.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao conjectured the displayed telescoping function and reported exact checks for sizes 4, 5, 6 and 7 in the Table 4 caption. TrureTuring subsequently proved the full pointwise identity for every positive size in MaoFoaticTableFour.table4_row4 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+    "revision": "229a9b7337a5a9623497439b63304268319fade8",
+    "sha256": "7147ee0788dd68cd4610bec7ed1aa6f6306bb934febd5c2a87441b7bf06c2d8c"
+  },
+  "source_digest": "7147ee0788dd68cd4610bec7ed1aa6f6306bb934febd5c2a87441b7bf06c2d8c",
+  "sources": {
+    "README.md": {
+      "sha256": "7147ee0788dd68cd4610bec7ed1aa6f6306bb934febd5c2a87441b7bf06c2d8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Rev\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.List.OfFn\nimport Mathlib.GroupTheory.Perm.Cycle.Concrete\n\nopen Equiv Equiv.Perm\n\n/-- A cycle representative is the largest element in its cycle. -/\ndef MaoRowFour.IsCycleMax {n : ℕ} (p : Perm (Fin (n + 1))) (x : Fin (n + 1)) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Perm (Fin (n + 1))) (x : Fin (n + 1)) :\n    Decidable (MaoRowFour.IsCycleMax p x) := by\n  unfold MaoRowFour.IsCycleMax\n  infer_instance\n\n/-- Read the cycle starting at its representative, including singleton cycles. -/\ndef MaoRowFour.cycleWord {n : ℕ} (p : Perm (Fin (n + 1))) (x : Fin (n + 1)) :\n    List (Fin (n + 1)) :=\n  if p x = x then [x] else p.toList x\n\n/-- The Foata word, with cycles read in increasing order of their maxima. -/\ndef MaoRowFour.foataWord {n : ℕ} (p : Perm (Fin (n + 1))) : List (Fin (n + 1)) :=\n  ((Finset.univ.filter (MaoRowFour.IsCycleMax p)).sort (· ≤ ·)).flatMap\n    (MaoRowFour.cycleWord p)\n\n/-- Reverse and complement the Foata word, take its inverse Foata image,\nthen reverse the positions of that permutation. -/\nnoncomputable def MaoRowFour.rotationReversal {n : ℕ} (p : Perm (Fin (n + 1))) :\n    Perm (Fin (n + 1)) :=\n  let rotated := (MaoRowFour.foataWord p).reverse.map Fin.rev\n  let inverseImage := Function.invFun (@MaoRowFour.foataWord n) rotated\n  Fin.revPerm.trans inverseImage\n\n/-- The integer indicator that the given position is fixed. -/\ndef MaoRowFour.fix {n : ℕ} (p : Perm (Fin (n + 1))) (i : Fin (n + 1)) : ℤ :=\n  if p i = i then 1 else 0\n\n/-- The function specified in Table 4, row 4. -/\ndef MaoRowFour.f {n : ℕ} (p : Perm (Fin (n + 1))) : ℤ :=\n  MaoRowFour.fix p 0 + (if p (Fin.last n) = 0 then 1 else 0)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Perm (Fin (n + 1))),\n    MaoRowFour.fix p 0 - MaoRowFour.fix p (Fin.last n) =\n      MaoRowFour.f p - MaoRowFour.f (MaoRowFour.rotationReversal p)\n",
+    "state": "preparing",
+    "target_digest": "6eeda5168b84d1b7b674e5af6b2ba22d68c3b8cf7599a60b4ca61c4aaab6c811"
+  },
+  "target_id": "proposition"
+}

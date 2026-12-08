@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-195430-C43E-MaoFoaticRotationReversalTable4Row4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 1$ and let $\\pi$ be any permutation of $\\{1,\\ldots,N\\}$. Write $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, where the bracket takes the integer value 1 when its condition holds and 0 otherwise. Set\n$$\nf(\\pi)=\\operatorname{fix}_1(\\pi)+[\\pi(N)=1].\n$$\nFor the Foatic rotation–reversal action $\\tau=R\\circ F^{-1}\\circ Q^2\\circ F$, prove that\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).\n$$",
+          "title": "Mao’s Foatic Homomesy conjecture, Table 4 row 4 (rotation–reversal)",
+          "value": "The identity gives the exact change in the proposed telescoping function at each permutation. Summing around an orbit shows that the first and last positions are fixed equally often on that orbit."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 1$，$\\pi$ 为 $\\{1,\\ldots,N\\}$ 上的任意排列。记 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$，其中括号内条件成立时取整数 1，否则取 0。令\n$$\nf(\\pi)=\\operatorname{fix}_1(\\pi)+[\\pi(N)=1].\n$$\n对 Foatic 旋转后反转作用 $\\tau=R\\circ F^{-1}\\circ Q^2\\circ F$，证明\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).\n$$",
+          "title": "Mao《Foatic Homomesy》表 4 第 4 行猜想（旋转后反转）",
+          "value": "该等式给出猜想中伸缩函数在作用一步后的精确变化。沿一个轨道求和可知，首位置与末位置在该轨道上成为不动点的次数相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "§7, Table 4, row 4 and caption, p. 36. Definitions 2.4 and 2.8–2.11, pp. 4–7.",
+        "path": "README.md",
+        "prior_credit": "Peter Mao conjectured the displayed telescoping function and reported exact checks for sizes 4, 5, 6 and 7 in the Table 4 caption. TrureTuring subsequently proved the full pointwise identity for every positive size in MaoFoaticTableFour.table4_row4 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+        "revision": "229a9b7337a5a9623497439b63304268319fade8",
+        "sha256": "7147ee0788dd68cd4610bec7ed1aa6f6306bb934febd5c2a87441b7bf06c2d8c"
+      },
+      "state": "preparing",
+      "target_digest": "6eeda5168b84d1b7b674e5af6b2ba22d68c3b8cf7599a60b4ca61c4aaab6c811"
+    }
+  }
 }

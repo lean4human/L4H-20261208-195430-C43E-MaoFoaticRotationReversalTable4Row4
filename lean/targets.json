@@ -24,6 +24,30 @@
           "value": "该等式给出猜想中伸缩函数在作用一步后的精确变化。沿一个轨道求和可知，首位置与末位置在该轨道上成为不动点的次数相同。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 1 the unique permutation fixes both endpoints, f = 2, and the formula reads 0 = 0.",
+        "correspondence": {
+          "conclusion": "The first fixed-point indicator minus the last equals the change f(π) − f(τ(π)), where f(π) = fix₁(π) + [π(N) = 1] and τ = R ∘ F⁻¹ ∘ Q² ∘ F.",
+          "correspondence": "The label map i ↦ i + 1 identifies Fin (n + 1) with the source labels. Canonical words match the published cycle convention. Reverse complementation and final position reversal act on the stated sides of F⁻¹.",
+          "definitions": "Definitions 2.4 and 2.8–2.11 give canonical cycles with singleton cycles, endpoint indicators, Foata and its inverse, reverse complementation, and the ordered pair convention.",
+          "hypotheses": "N is a positive integer and π is an arbitrary bijection of the labels 1 through N.",
+          "reviewer": "site-review-DCrBNGBPrbY_dGycTMEJ98QgJrLXe9NBxbWUj3_XAj0",
+          "scope": "The registered proposition is the claimed equation for the specific action and function in row 4. The other rows, the compatibility question, and the descent-statistic homomesy of Theorem 3.3 concern distinct claims.",
+          "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 4 and caption, p. 36."
+        },
+        "dependencies": "The frozen target depends on Mathlib permutation cycles, Fin reversal, finite sorting and a choice of the unique Foata preimage. The separately compiled solution proves preimage correctness using the fixed TrureTuring Foata equivalence.",
+        "domains": "All p : Equiv.Perm (Fin (n + 1)) for all n : ℕ. The statistics and differences take values in ℤ.",
+        "evidence": {
+          "audit_sha256": "71c9e7fdf6cdf474a99ed750d82e0f99d37f71df6a454288eae5906b78bce8eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a573ed66174fe05b9111593db5d284191517bc1bfdf36e0bd0f11adc5ccb0b85"
+        },
+        "nonvacuity": "Identity permutations exist for every positive size. At size three, [1,3,2] has first fixed-point indicator one and last fixed-point indicator zero.",
+        "preparer": "site-publication-229a9b7337a5a9623497439b63304268319fade8",
+        "reviewer": "site-review-DCrBNGBPrbY_dGycTMEJ98QgJrLXe9NBxbWUj3_XAj0",
+        "source_sha256": "7147ee0788dd68cd4610bec7ed1aa6f6306bb934febd5c2a87441b7bf06c2d8c",
+        "target_digest": "6eeda5168b84d1b7b674e5af6b2ba22d68c3b8cf7599a60b4ca61c4aaab6c811"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "229a9b7337a5a9623497439b63304268319fade8",
         "sha256": "7147ee0788dd68cd4610bec7ed1aa6f6306bb934febd5c2a87441b7bf06c2d8c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6eeda5168b84d1b7b674e5af6b2ba22d68c3b8cf7599a60b4ca61c4aaab6c811"
     }
   }
